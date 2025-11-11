@@ -90,5 +90,64 @@ namespace SteamFamily_MVC.Controllers
             }
             return View(aporte);
         }
+
+        //Delete
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+            var aporte = await _bd.Aportes
+                .Include(aporte => aporte.Juego)
+                .Include(aporte => aporte.Miembro)
+                    .ThenInclude(miembro => miembro.GrupoFamiliar)
+                .FirstOrDefaultAsync(aporte => aporte.idAporte==id);
+            if (aporte == null)
+            {
+                return NotFound();
+            }
+            return View(aporte);
+
+        }
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminar(int id)
+        {
+            var aporte = await _bd.Aportes.FindAsync(id);
+            if (aporte == null)
+            {
+                return NotFound();
+            }
+            try
+            {
+                _bd.Aportes.Remove(aporte);
+                await _bd.SaveChangesAsync();
+                return RedirectToAction("ListaAportes");
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
+        //Read
+        public async Task<IActionResult> Detalles(int id)
+        {
+            if (id == 0)
+            {
+                return NotFound();
+            }
+            var aporte = await _bd.Aportes
+                .Include(aporte => aporte.Juego)
+                .Include(aporte => aporte.Miembro)
+                    .ThenInclude(miembro => miembro.GrupoFamiliar)
+                .FirstOrDefaultAsync(aporte => aporte.idAporte == id);
+            if (aporte == null)
+            {
+                return NotFound();
+            }
+            return View(aporte);
+        }
     }
 }

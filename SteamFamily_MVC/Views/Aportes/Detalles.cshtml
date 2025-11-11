@@ -1,0 +1,42 @@
+﻿@model SteamFamily_MVC.Models.Aporte
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Aporte</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Fecha de adquisición
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FechaDeAdquisicion)
+        </dd>
+        <dt class = "col-sm-2">
+            Juego
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Juego.Nombre)
+        </dd>
+        <dt class = "col-sm-2">
+            Usuario dueño
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Miembro.Usuario)
+        </dd>
+        <dt class="col-sm-2">
+            Grupo perteneciente
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Miembro.GrupoFamiliar.Nombre)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.idAporte">Edit</a> |
+    <a asp-action="ListaAportes">Volver a la lista</a>
+</div>

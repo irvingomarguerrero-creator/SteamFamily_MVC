@@ -1,0 +1,41 @@
+﻿@model IEnumerable<SteamFamily_MVC.Models.GrupoFamiliar>
+
+@{
+    ViewData["Title"] = "ListaGrupos";
+}
+
+<h1>Lista de Grupos</h1>
+
+<p>
+    <a asp-action="Agregar">Crear nuevo grupo familiar</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.idGrupo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.idGrupo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                <a asp-action="Actualizar" asp-route-id="@item.idGrupo">Editar</a> |
+                <a asp-action="Detalles" asp-route-id="@item.idGrupo">Detalles</a> |
+                <a asp-action="Eliminar" asp-route-id="@item.idGrupo">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

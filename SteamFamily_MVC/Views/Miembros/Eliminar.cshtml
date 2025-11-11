@@ -1,0 +1,57 @@
+﻿@model SteamFamily_MVC.Models.Miembro
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Está seguro de eliminar este miembro?</h3>
+<div>
+    <h4>Miembro</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ApePat)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ApePat)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ApeMat)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ApeMat)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Usuario)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Usuario)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CodigoSteam)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CodigoSteam)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.GrupoFamiliar.Nombre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.GrupoFamiliar.Nombre)
+        </dd>
+    </dl>
+    
+    <form asp-action="Eliminar">
+        <input type="hidden" asp-for="idMiembro" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="ListaMiembros">Volver a la lista</a>
+    </form>
+</div>

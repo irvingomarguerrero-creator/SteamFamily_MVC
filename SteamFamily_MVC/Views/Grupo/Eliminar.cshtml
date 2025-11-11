@@ -1,0 +1,27 @@
+﻿@model SteamFamily_MVC.Models.GrupoFamiliar
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Estas seguro de eliminar este grupo?</h3>
+<div>
+    <h4>Se eliminaran también los miembros asociados.</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+    </dl>
+    
+    <form asp-action="Eliminar">
+        <input type="hidden" asp-for="idGrupo" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="ListaGrupos">Volver a la lista</a>
+    </form>
+</div>

@@ -1,0 +1,60 @@
+﻿@model SteamFamily_MVC.Models.Miembro
+
+@{
+    ViewData["Title"] = "Agregar";
+}
+
+<h1>Agregar</h1>
+
+<h4>Miembro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Agregar">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="ApePat" class="control-label">Apellido Paterno </label>
+                <input asp-for="ApePat" class="form-control" />
+                <span asp-validation-for="ApePat" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="ApeMat" class="control-label">Apellido Materno </label>
+                <input asp-for="ApeMat" class="form-control" />
+                <span asp-validation-for="ApeMat" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="Usuario" class="control-label"></label>
+                <input asp-for="Usuario" class="form-control" />
+                <span asp-validation-for="Usuario" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="CodigoSteam" class="control-label"> Codigo de Steam </label>
+                <input asp-for="CodigoSteam" class="form-control" />
+                <span asp-validation-for="CodigoSteam" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="idGrupo" class="control-label"> Grupo Familiar </label>
+                <select asp-for="idGrupo" class ="form-control" asp-items="ViewBag.idGrupo"></select>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="ListaMiembros">Volver a la lista</a>
+</div>
+

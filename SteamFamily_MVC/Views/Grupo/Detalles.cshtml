@@ -1,0 +1,24 @@
+﻿@model SteamFamily_MVC.Models.GrupoFamiliar
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>GrupoFamiliar</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Actualizar" asp-route-id="@Model?.idGrupo">Editar</a> |
+    <a asp-action="ListaGrupos">Volver a la lista</a>
+</div>

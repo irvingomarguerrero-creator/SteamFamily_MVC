@@ -1,0 +1,53 @@
+﻿@model IEnumerable<SteamFamily_MVC.Models.Juego>
+
+@{
+    ViewData["Title"] = "ListaJuegos";
+}
+
+<h1>Lista de Juegos</h1>
+
+<p>
+    <a asp-action="Agregar">Agregar nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.idJuego)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Editor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Peso)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.idJuego)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Editor)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Peso)
+            </td>
+            <td>
+                <a asp-action="Actualizar" asp-route-id="@item.idJuego">Editar</a> |
+                <a asp-action="Detalles" asp-route-id="@item.idJuego">Detalles</a> |
+                <a asp-action="Eliminar" asp-route-id="@item.idJuego">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

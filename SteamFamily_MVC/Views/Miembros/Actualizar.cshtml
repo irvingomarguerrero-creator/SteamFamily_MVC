@@ -1,0 +1,56 @@
+﻿@model SteamFamily_MVC.Models.Miembro
+
+@{
+    ViewData["Title"] = "Actualizar";
+}
+
+<h1>Actualizar</h1>
+
+<h4>Miembro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Actualizar">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="idMiembro" />
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ApePat" class="control-label"></label>
+                <input asp-for="ApePat" class="form-control" />
+                <span asp-validation-for="ApePat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ApeMat" class="control-label"></label>
+                <input asp-for="ApeMat" class="form-control" />
+                <span asp-validation-for="ApeMat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Usuario" class="control-label"></label>
+                <input asp-for="Usuario" class="form-control" />
+                <span asp-validation-for="Usuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CodigoSteam" class="control-label"></label>
+                <input asp-for="CodigoSteam" class="form-control" />
+                <span asp-validation-for="CodigoSteam" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="idGrupo" class="control-label"></label>
+                <select asp-for="idGrupo" class="form-control" asp-items="ViewBag.idGrupo"></select>
+                <span asp-validation-for="idGrupo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="ListaMiembros">Volver a la Lista</a>
+</div>
+

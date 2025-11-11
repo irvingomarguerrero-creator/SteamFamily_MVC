@@ -1,0 +1,71 @@
+﻿@model IEnumerable<SteamFamily_MVC.Models.Miembro>
+
+@{
+    ViewData["Title"] = "ListaMiembros";
+}
+
+<h1>Lista de Miembros</h1>
+
+<p>
+    <a asp-action="Agregar">Agregar nuevo miembro</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.idMiembro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                Apellido Paterno
+            </th>
+            <th>
+                Apellido Materno
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Usuario)
+            </th>
+            <th>
+                Código de Steam
+            </th>
+            <th>
+                Grupo Familiar
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.idMiembro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApePat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApeMat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Usuario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoSteam)
+            </td>
+            <td>
+                @item.GrupoFamiliar?.Nombre
+            </td>
+            <td>
+                <a asp-action="Actualizar" asp-route-id="@item.idMiembro">Editar</a> |
+                <a asp-action="Detalles" asp-route-id="@item.idMiembro">Detalles</a> |
+                <a asp-action="Eliminar" asp-route-id="@item.idMiembro">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

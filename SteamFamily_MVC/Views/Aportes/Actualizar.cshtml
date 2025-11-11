@@ -14,27 +14,30 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="idAporte" />
             <div class="form-group">
-                <label asp-for="FechaDeAdquisicion" class="control-label"></label>
+                <label asp-for="FechaDeAdquisicion" class="control-label">Fecha de adquisición</label>
                 <input asp-for="FechaDeAdquisicion" class="form-control" />
                 <span asp-validation-for="FechaDeAdquisicion" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="idMiembro" class="control-label"></label>
+                <label asp-for="idMiembro" class="control-label">Usuario dueño</label>
                 <select asp-for="idMiembro" class="form-control" asp-items="ViewBag.idMiembro"></select>
                 <span asp-validation-for="idMiembro" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <label asp-for="idJuego" class="control-label"></label>
+                <label asp-for="idJuego" class="control-label">Juego</label>
                 <select asp-for="idJuego" class="form-control" asp-items="ViewBag.idJuego"></select>
                 <span asp-validation-for="idJuego" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
                 <input type="submit" value="Guardar" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
-
+<br />
 <div>
     <a asp-action="ListaAportes">Volver a la lista</a>
 </div>

@@ -1,6 +1,59 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Política de Privacidad";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .privacy-container {
+        max-width: 800px;
+        margin: auto;
+        padding: 30px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        line-height: 1.7;
+    }
+</style>
+
+<div class="privacy-container mt-4">
+    <h1 class="text-center">Política de Privacidad</h1>
+    <hr />
+
+    <p>
+        Esta aplicación tiene como objetivo la administración y organización de los juegos y aportes
+        realizados por los miembros de un grupo familiar dentro de Steam.
+    </p>
+
+    <h4>Datos que se almacenan</h4>
+    <ul>
+        <li>Nombre de los miembros.</li>
+        <li>Usuario de Steam (ID o nombre público).</li>
+        <li>Grupo Familiar asignado.</li>
+        <li>Registro de juegos aportados por cada miembro.</li>
+        <li>Fecha en la que se realizó el aporte del juego.</li>
+    </ul>
+
+    <h4>Uso de los datos</h4>
+    <p>
+        Los datos son utilizados únicamente con fines de administración interna, para identificar
+        contribuciones dentro del grupo y facilitar la organización de los juegos en común.
+    </p>
+
+    <h4>Protección de la información</h4>
+    <p>
+        La información almacenada en esta aplicación no se comparte con terceros.
+        Se almacena únicamente dentro de la base de datos del proyecto y su acceso está restringido a los administradores del sistema.
+    </p>
+
+    <h4>Acceso y modificación</h4>
+    <p>
+        Cualquier miembro puede solicitar la modificación o eliminación de su información en cualquier momento.
+    </p>
+
+    <h4>Contacto</h4>
+    <p>
+        Para cualquier duda o solicitud relacionada con el manejo de datos, puede contactar al administrador del sistema.
+    </p>
+
+    <hr />
+    <p class="text-center text-muted">Última actualización: @DateTime.Now.ToString("dd/MM/yyyy")</p>
+</div>

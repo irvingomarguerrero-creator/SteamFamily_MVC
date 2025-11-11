@@ -18,24 +18,27 @@
                 <input asp-for="Nombre" class="form-control" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
                 <label asp-for="Editor" class="control-label"></label>
                 <input asp-for="Editor" class="form-control" />
                 <span asp-validation-for="Editor" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
                 <label asp-for="Peso" class="control-label"></label>
                 <input asp-for="Peso" class="form-control" />
                 <span asp-validation-for="Peso" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Guardar" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
-
+<br />
 <div>
-    <a asp-action="ListaJuegos">Back to List</a>
+    <a asp-action="ListaJuegos">Volver a la lista</a>
 </div>
 

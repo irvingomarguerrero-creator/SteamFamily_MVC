@@ -7,13 +7,13 @@
 <h1>Lista de Juegos</h1>
 
 <p>
-    <a asp-action="Agregar">Agregar nuevo</a>
+    <a asp-action="Agregar">Agregar nuevo juego</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.idJuego)
+                ID
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Nombre)
@@ -22,7 +22,7 @@
                 @Html.DisplayNameFor(model => model.Editor)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Peso)
+                Peso (GB)
             </th>
             <th></th>
         </tr>

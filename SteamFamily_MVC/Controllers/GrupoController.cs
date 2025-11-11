@@ -113,7 +113,9 @@ namespace SteamFamily_MVC.Controllers
             {
                 return NotFound();
             }
-            var grupo = await _bd.GruposFamiliares.FindAsync(id);
+            var grupo = await _bd.GruposFamiliares
+                .Include(grupo => grupo.Miembros)
+                .FirstOrDefaultAsync(grupo => grupo.idGrupo == id);
             if (grupo == null)
             {
                 return NotFound();
